@@ -1,156 +1,73 @@
-# Professional Resume Template
+# ResumeTemplate
 
-A clean, modern LaTeX resume template that outputs a professional one-page resume in PDF format.
+A one-page LaTeX resume template. Fill in `RESUME.tex` with your own details and run `make` to get `RESUME.pdf`.
 
 ## Features
 
-- **Clean Design**: Professional, minimalist layout optimized for readability
-- **One Page**: Compact format perfect for most applications
-- **Easy to Customize**: Simple LaTeX structure with clear sections
-- **FontAwesome Icons**: Social links and contact info with icons
-- **Multiple Columns**: Efficient use of space for skills section
-- **PDF Output**: High-quality PDF generation
+- Letter-size, 11pt, single-column layout with tight margins to fit on one page.
+- Header with name, phone, email, and LinkedIn, GitHub, and portfolio links (via `hyperref`).
+- Placeholder sections for Education, Experience, Projects, and Skills.
+- Small helper macros so entries stay consistent: `\resumeSubheading`, `\resumeProjectHeading`, `\resumeItem`.
+- `\pdfgentounicode=1` with `glyphtounicode`, so text copied or extracted from the PDF maps to the correct characters.
+- A `Makefile` for building, cleaning, and checking for required packages.
 
-## Requirements
+## Quick start
 
-- LaTeX distribution (TeX Live, MiKTeX, or MacTeX)
-- `fontawesome5` package
-- `geometry` package
-- `hyperref` package
+You need a LaTeX distribution with `pdflatex` (TeX Live, MacTeX, or MiKTeX).
 
-## Installation
-
-### macOS
 ```bash
-brew install --cask mactex
-```
-
-### Ubuntu/Debian
-```bash
-sudo apt-get update
-sudo apt-get install texlive-full
-```
-
-### Windows
-Download and install [MiKTeX](https://miktex.org/download) or [TeX Live](https://www.tug.org/texlive/)
-
-## Quick Start
-
-1. Clone this repository:
-```bash
-git clone https://github.com/username/ResumeTemplate.git
+git clone https://github.com/aprameyak/ResumeTemplate.git
 cd ResumeTemplate
+make            # runs pdflatex and writes RESUME.pdf
 ```
 
-2. Compile the resume:
-```bash
-make
-```
-or
-```bash
-pdflatex RESUME.tex
-```
+Without `make`, run `pdflatex RESUME.tex` directly.
 
-3. Edit `RESUME.tex` with your personal information
-4. Recompile to generate your updated resume
+## Make targets
 
-## Customization
+| Target | What it does |
+| --- | --- |
+| `make` / `make all` | Compile `RESUME.tex` with `pdflatex` |
+| `make full` | Run `pdflatex` twice |
+| `make xelatex` | Compile with `xelatex` instead |
+| `make view` | Compile, then open the PDF with `open` (macOS) |
+| `make view-linux` | Compile, then open the PDF with `xdg-open` (Linux) |
+| `make watch` | Recompile whenever `RESUME.tex` changes (needs `inotifywait` from inotify-tools, Linux only) |
+| `make clean` | Delete `.aux`, `.log`, `.out`, and other build files |
+| `make clean-all` | `clean`, plus delete `RESUME.pdf` |
+| `make check` | Report whether `fontawesome5`, `geometry`, `hyperref`, and `tabularx` are installed |
+| `make install-packages` | Install the needed packages with `tlmgr` (TeX Live) |
+| `make count` | Estimate the word count (needs `detex`) |
+| `make backup` | Copy `RESUME.tex` to `backups/` with a timestamp |
+| `make help` | List targets |
 
-### Personal Information
-Edit the heading section (lines 70-79) in `RESUME.tex`:
-- Replace "Full Name Here" with your name
-- Update contact information (phone, email, LinkedIn, GitHub, portfolio)
-- Add or remove contact links as needed
+Note: `make help` lists the install target as `install-pkgs`, but the real target name is `install-packages`.
 
-### Sections
-The template includes these standard sections:
-- **Education**: Academic background and coursework
-- **Experience**: Work history and internships  
-- **Projects**: Personal and academic projects
-- **Skills**: Technical skills and competencies
+`make` only rebuilds when `RESUME.tex` is newer than `RESUME.pdf`. Use `make full` or delete the PDF to force a rebuild.
 
-### Adding New Sections
-Copy the pattern from existing sections:
+## Editing the template
+
+Replace the placeholders in `RESUME.tex`: "Full Name Here" and the contact links in the `HEADING` block, then the entries under each section. An experience or education entry looks like this:
+
 ```latex
-\section{Section Name}
-\resumeSubHeadingListStart
-  % Add content here
-\resumeSubHeadingListEnd
+\resumeSubheading
+  {Company Name}{Start -- End}
+  {Job Title}{City, State}
+  \resumeItemListStart
+    \resumeItem{What you did and the result.}
+  \resumeItemListEnd
 ```
 
-### Custom Commands
-- `\resumeItem{}`: Single bullet point
-- `\resumeSubheading{}`: Work/education entry with dates
-- `\resumeProjectHeading{}`: Project entry with technologies
+Projects use `\resumeProjectHeading{name and stack}{dates}` followed by the same item list. To add a section, add `\section{Name}` and wrap entries in `\resumeSubHeadingListStart` and `\resumeSubHeadingListEnd`.
 
-## Compilation Options
+## How it works
 
-### Using Make (Recommended)
-```bash
-make          # Compile resume.pdf
-make clean    # Remove auxiliary files
-make view     # Compile and open PDF
-```
-
-### Manual Compilation
-```bash
-pdflatex RESUME.tex
-# or for multiple passes (better references)
-pdflatex RESUME.tex
-pdflatex RESUME.tex
-```
-
-### Using XeLaTeX (alternative)
-```bash
-xelatex RESUME.tex
-```
-
-## File Structure
-
-```
-ResumeTemplate/
-├── RESUME.tex          # Main resume file
-├── Makefile           # Build automation
-├── README.md          # This file
-├── resume-preview.png # Preview image
-└── .gitignore         # Git ignore file
-```
-
-## Tips
-
-- **Keep it to one page**: This template is optimized for single-page resumes
-- **Use action verbs**: Start bullet points with strong action verbs
-- **Quantify achievements**: Include numbers and metrics when possible
-- **Proofread**: Always check for spelling and grammar errors
-- **Save as PDF**: Most employers prefer PDF format resumes
-
-## Troubleshooting
-
-### Missing Packages
-If you encounter "Missing package" errors, install the required LaTeX packages:
-```bash
-tlmgr install fontawesome5 geometry hyperref
-```
-
-### Compilation Errors
-- Ensure all LaTeX packages are installed
-- Check for syntax errors in your edits
-- Try compiling with `pdflatex -interaction=nonstopmode RESUME.tex` for detailed error output
-
-### Font Issues
-If FontAwesome icons don't appear, try:
-```bash
-tlmgr update fontawesome5
-```
-
-## License
-
-This template is open source and available under the MIT License. Feel free to use, modify, and distribute for personal or commercial purposes.
+Everything is in `RESUME.tex`. The preamble loads the packages (`titlesec`, `enumitem`, `tabularx`, `fontawesome5`, `multicol`, `geometry`, and others), sets margins, styles section titles as small caps with a rule underneath, and defines the macros above. The document body is the header followed by the four sections. `Makefile` wraps the compile and cleanup commands.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request with improvements.
+Issues and pull requests are welcome, for example layout fixes or new optional sections. Please check that `make` still produces a one-page PDF.
 
----
+## License
 
-**Template created for easy customization and professional resume generation.**
+MIT, see [LICENSE.md](LICENSE.md).
